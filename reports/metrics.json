@@ -1,0 +1,480 @@
+{
+  "summary": {
+    "single": {
+      "n": 8,
+      "baseline": 8,
+      "budget4": 8,
+      "graph": 8,
+      "refused": 0
+    },
+    "multi": {
+      "n": 6,
+      "baseline": 4,
+      "budget4": 4,
+      "graph": 6,
+      "refused": 0
+    },
+    "unknown": {
+      "n": 4,
+      "baseline": 0,
+      "budget4": 0,
+      "graph": 0,
+      "refused": 4
+    }
+  },
+  "cases": [
+    {
+      "case": "R01",
+      "q": "为什么数组在中间加一个元素比读下标更费事？",
+      "gold": [
+        "S01"
+      ],
+      "old": [
+        "S01",
+        "S05",
+        "S06"
+      ],
+      "ids": [
+        "S01"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S01",
+        "S05",
+        "S06",
+        "S12"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R02",
+      "q": "我连续编辑了三次，想先撤销最后一次，用什么结构？",
+      "gold": [
+        "S03"
+      ],
+      "old": [
+        "S03",
+        "S01",
+        "S07"
+      ],
+      "ids": [
+        "S03"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S03",
+        "S01",
+        "S07",
+        "S04"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R03",
+      "q": "打印请求怎样才能按提交先后依次执行？",
+      "gold": [
+        "S04"
+      ],
+      "old": [
+        "S04",
+        "S03",
+        "S05"
+      ],
+      "ids": [
+        "S04"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S04",
+        "S03",
+        "S05",
+        "S07"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R04",
+      "q": "没排好序的数组可以直接拿来二分查找吗？",
+      "gold": [
+        "S05"
+      ],
+      "old": [
+        "S05",
+        "S02",
+        "S01"
+      ],
+      "ids": [
+        "S05"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S05",
+        "S02",
+        "S01",
+        "S10"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R05",
+      "q": "两个不同的键落到同一个桶里，链地址法怎么处理？",
+      "gold": [
+        "S06"
+      ],
+      "old": [
+        "S06",
+        "S04",
+        "S02"
+      ],
+      "ids": [
+        "S06"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S06",
+        "S04",
+        "S02",
+        "S10"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R06",
+      "q": "无权图里如何找到经过边数最少的路径？",
+      "gold": [
+        "S07"
+      ],
+      "old": [
+        "S07",
+        "S05",
+        "S08"
+      ],
+      "ids": [
+        "S07",
+        "S04"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S07",
+        "S05",
+        "S08",
+        "S06"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R07",
+      "q": "最小堆的两个孩子之间必须左小右大吗？",
+      "gold": [
+        "S09"
+      ],
+      "old": [
+        "S09",
+        "S10",
+        "S12"
+      ],
+      "ids": [
+        "S09"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S09",
+        "S10",
+        "S12",
+        "S03"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R08",
+      "q": "空的 LRU 缓存只能装两项，依次访问 A、B、A、C，谁被淘汰？",
+      "gold": [
+        "S11"
+      ],
+      "old": [
+        "S11",
+        "S12",
+        "S04"
+      ],
+      "ids": [
+        "S11"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S11",
+        "S12",
+        "S04",
+        "S08"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "R09",
+      "q": "红黑树的插入修复分几种情形？",
+      "gold": [],
+      "old": [
+        "S10",
+        "S11",
+        "S01"
+      ],
+      "ids": [],
+      "baseline_hit": null,
+      "old4": [
+        "S10",
+        "S11",
+        "S01",
+        "S02"
+      ],
+      "hit4": null,
+      "graph_hit": null,
+      "refused": true
+    },
+    {
+      "case": "R10",
+      "q": "老师规定的期末考试时间是哪天？",
+      "gold": [],
+      "old": [
+        "S12",
+        "S03",
+        "S09"
+      ],
+      "ids": [],
+      "baseline_hit": null,
+      "old4": [
+        "S12",
+        "S03",
+        "S09",
+        "S01"
+      ],
+      "hit4": null,
+      "graph_hit": null,
+      "refused": true
+    },
+    {
+      "case": "R11",
+      "q": "这门课的 LRU 实验必须使用哪种编程语言？",
+      "gold": [],
+      "old": [
+        "S11",
+        "S08",
+        "S03"
+      ],
+      "ids": [
+        "S11"
+      ],
+      "baseline_hit": null,
+      "old4": [
+        "S11",
+        "S08",
+        "S03",
+        "S07"
+      ],
+      "hit4": null,
+      "graph_hit": null,
+      "refused": true
+    },
+    {
+      "case": "R12",
+      "q": "助教指定的图算法作业提交网址是什么？",
+      "gold": [],
+      "old": [
+        "S06",
+        "S03",
+        "S07"
+      ],
+      "ids": [],
+      "baseline_hit": null,
+      "old4": [
+        "S06",
+        "S03",
+        "S07",
+        "S02"
+      ],
+      "hit4": null,
+      "graph_hit": null,
+      "refused": true
+    },
+    {
+      "case": "M01",
+      "q": "BFS 和 DFS 依赖的结构分别按什么顺序取出元素？",
+      "gold": [
+        "S07",
+        "S04",
+        "S08",
+        "S03"
+      ],
+      "old": [
+        "S04",
+        "S01",
+        "S05"
+      ],
+      "ids": [
+        "S07",
+        "S08",
+        "S04",
+        "S03"
+      ],
+      "baseline_hit": false,
+      "old4": [
+        "S04",
+        "S01",
+        "S05",
+        "S12"
+      ],
+      "hit4": false,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "M02",
+      "q": "广度优先搜索所用的容器在打印任务里怎样工作？",
+      "gold": [
+        "S07",
+        "S04"
+      ],
+      "old": [
+        "S07",
+        "S08",
+        "S04"
+      ],
+      "ids": [
+        "S07",
+        "S04"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S07",
+        "S08",
+        "S04",
+        "S11"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "M03",
+      "q": "用显式栈做深度优先搜索和撤销编辑有什么共同点？",
+      "gold": [
+        "S08",
+        "S03"
+      ],
+      "old": [
+        "S08",
+        "S07",
+        "S03"
+      ],
+      "ids": [
+        "S08",
+        "S03"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S08",
+        "S07",
+        "S03",
+        "S10"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "M04",
+      "q": "二分查找为什么适合能按下标访问的有序数组？",
+      "gold": [
+        "S05",
+        "S01"
+      ],
+      "old": [
+        "S05",
+        "S11",
+        "S01"
+      ],
+      "ids": [
+        "S05",
+        "S01"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S05",
+        "S11",
+        "S01",
+        "S10"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "M05",
+      "q": "BFS 用的结构有什么特点？",
+      "gold": [
+        "S07",
+        "S04"
+      ],
+      "old": [
+        "S11",
+        "S09",
+        "S08"
+      ],
+      "ids": [
+        "S07",
+        "S04"
+      ],
+      "baseline_hit": false,
+      "old4": [
+        "S11",
+        "S09",
+        "S08",
+        "S07"
+      ],
+      "hit4": false,
+      "graph_hit": true,
+      "refused": false
+    },
+    {
+      "case": "M06",
+      "q": "DFS 可以用哪种显式结构实现？它的出入规则是什么？",
+      "gold": [
+        "S08",
+        "S03"
+      ],
+      "old": [
+        "S08",
+        "S03",
+        "S12"
+      ],
+      "ids": [
+        "S08",
+        "S03"
+      ],
+      "baseline_hit": true,
+      "old4": [
+        "S08",
+        "S03",
+        "S12",
+        "S11"
+      ],
+      "hit4": true,
+      "graph_hit": true,
+      "refused": false
+    }
+  ]
+}

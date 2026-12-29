@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课脉 · CourseGraph</title><style>*{box-sizing:border-box}
+:root{--ink:#172e2c;--muted:#627470;--paper:#fff;--line:#dce5e0;--green:#105e50;--bg:#f5f7f4;--soft:#e7f3ec;--accent:#d78136}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;line-height:1.5}button:hover{color:var(--green)}button:focus-visible,input:focus-visible{outline:3px solid #75bc9f;outline-offset:2px}button:disabled{opacity:.55;cursor:default}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.2px}h2{font-size:19px}h3{font-size:16px}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{width:min(1240px,93%);margin:auto}
+.bar,.logo,nav,.head,.samples,#examples,.tabs,.row,.line,.between,footer,.pills{display:flex;align-items:center}
+.bar{height:76px;justify-content:space-between;gap:30px}
+.logo{font-weight:700;font-size:23px;gap:11px;white-space:nowrap}
+.logo span{font-size:15px;letter-spacing:-.3px;color:#57716b;font-weight:550;margin-left:-2px}
+nav{align-self:stretch;gap:26px;flex:1;padding-left:4%}
+nav button,.tabs button{position:relative;height:100%;padding:0 3px;color:#526660;font-weight:500;white-space:nowrap}
+.sel{color:var(--green);font-weight:700}
+.sel:after{content:"";height:3px;background:var(--green);position:absolute;bottom:0;left:0;right:0;border-radius:4px 4px 0 0}
+.badge{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#f0f6f1;color:var(--green);border-radius:22px;padding:5px 13px;font-size:13px}
+.badge:before{content:"";background:#298563;width:7px;height:7px;border-radius:100%}
+.head,footer,.between,.row{justify-content:space-between;gap:10px}
+.head{padding:26px 0 14px}
+.slash{font-weight:300;font-size:23px;color:#9eb1a6;margin:0 14px}
+#stats,.meta,small,footer,.muted,.samples>span{color:var(--muted);font-size:13px}
+#stats{font-size:14px}.ask,.card{border:1px solid var(--line);background:white;border-radius:17px;box-shadow:0 3px 6px #192f261f,0 1px 2px #34473b05}
+.ask{padding:10px 14px 0;box-shadow:0 3px 13px #1f4b3610}
+form{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e5ece8;padding-bottom:10px}
+.glass{display:block;width:17px;height:17px;border:2px solid var(--green);border-radius:50%;margin:0 4px 0 9px;position:relative;flex-shrink:0}
+.glass:after{content:"";width:8px;height:2px;position:absolute;bottom:-3px;right:-6px;transform:rotate(47deg);background:var(--green)}
+#question{flex:1;min-width:0;height:45px;border:0;font-size:17px;font-weight:500;outline:none}
+form:focus-within{border-color:#6ba58c}
+.primary{background:var(--green);color:#fff;font-size:15px;padding:9px 21px;border-radius:10px;font-weight:600;white-space:nowrap}
+.primary span{margin-left:8px;font-size:18px}.primary:hover{background:#094638;color:white}
+.samples{padding:12px 8px;gap:15px;flex-wrap:wrap}
+.samples>span{font-weight:600}
+#examples,.pills{gap:8px;flex-wrap:wrap}
+.pill,.lite{padding:5px 11px;border:1px solid var(--line);color:#415751;border-radius:8px;font-size:13px}
+.pill:hover,.on,.lite:hover{background:var(--soft);border-color:#b8dac9;color:var(--green)}
+#toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;margin-left:auto;gap:3px}
+#toggle[hidden],[hidden]{display:none!important}
+input[type=checkbox]{accent-color:var(--green);height:16px;width:16px}
+.grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:20px;align-items:start}
+.card{box-shadow:0 2px 5px #2e443805;min-width:0;overflow:hidden}
+#answer{padding:23px 25px}
+#message{font-size:13px;color:var(--muted);padding:9px 3px;min-height:37px}
+#message:empty{min-height:20px}#toperror,.warn{color:#96521a;background:#fff7eb;padding:9px 14px;font-size:14px;border-radius:8px}
+.busy:before{content:"";display:inline-block;vertical-align:middle;margin-right:10px;width:12px;height:12px;border:2px solid #a2c3b2;border-top-color:var(--green);animation:turn .8s linear infinite;border-radius:50%}
+@keyframes turn{to{transform:rotate(360deg)}}
+.result{font-size:16px;line-height:1.95;padding:16px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.result p+p{margin-top:8px}.result strong{color:var(--green)}.cite,.tag{color:#14634f;display:inline-block;padding:2px 7px;background:#e7f3ed;font:600 12px/1.5 Consolas,monospace;border-radius:5px;vertical-align:1px;margin:0 3px}
+.cite:hover{background:#cfe9d9}.section{border-top:1px solid var(--line);padding:18px 0 7px;display:flex;gap:9px;align-items:center}.count{font-size:13px;color:var(--muted)}
+.noteRow{width:100%;padding:11px 0;display:grid;grid-template-columns:47px 1fr 15px;text-align:left;align-items:start;border-bottom:1px solid #edf1ee;gap:9px}
+.noteRow:last-child{border:0;padding-bottom:0}.noteRow .tag{margin:2px 0;text-align:center}.noteRow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.8;margin-top:2px}.noteRow>span{min-width:0}.more{color:#739087}
+.tabs{height:59px;padding:0 24px;gap:29px;border-bottom:1px solid var(--line)}
+.map{background-color:#f7faf7;background-image:radial-gradient(#d7e6dc 0.85px,transparent 0.85px);background-size:16px 16px;position:relative;padding:5px 4px 0}
+svg{display:block}
+.map svg{width:100%;max-height:414px}
+.node{cursor:pointer}.node:hover rect{stroke:#184e41;stroke-width:2.2px}
+.legend{display:flex;align-items:center;justify-content:center;gap:20px;font-size:12px;color:var(--muted);padding:4px 0 16px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:var(--green)}.legend span+span:before{background:#a6d8c1}.legend span:last-child:before{background:#edbf81}
+.steps{padding:20px 22px 23px}.st{display:grid;grid-template-columns:28px 1fr;align-items:start;gap:12px;position:relative;padding-bottom:19px}
+.st:not(:last-child):before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:1px;background:#dbe9e1}
+.num{border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;background:var(--soft);color:var(--green);font-weight:600;font-size:13px}
+.st:last-child{padding-bottom:0}.detail{font-size:14px;color:#4e655e;white-space:pre-line;overflow-wrap:anywhere;margin:5px 0 6px}
+.sub{padding:19px 22px;background:white;border-top:1px solid var(--line)}
+.btns{display:flex;gap:6px;align-items:center}
+.stepper{margin:13px 0 0;display:flex;gap:5px}
+.stepper button{flex:1;position:relative;padding:8px 0;min-width:5px}
+.stepper button:before{content:"";height:5px;background:#e0e8e3;border-radius:4px;display:block}
+.stepper button.done:before{background:#20755d}.caption{font-size:13px;color:var(--muted)}
+.base{padding:22px 25px}.base p{margin:5px 0 15px}.base .result{font-size:15px;background:#f2f7f3;padding:13px;border-radius:10px;color:var(--green)}
+.notes,.scores,.walk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.notes .card,.scores .card,.walk .card{padding:18px 20px}.notes p,.walk p,.scores p{font-size:14px;margin:10px 0;color:#435852}.notes .card{text-align:left;display:flex;flex-direction:column;align-items:flex-start}.notes .caption{margin-top:auto}
+.values{font-size:25px;color:var(--green);font-weight:700}.scoretable{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:11px 15px;border-bottom:1px solid #e4ece7;white-space:nowrap}tr:last-child td{border:0}
+th{background:#ebf2ed;font-weight:600}.ok{color:#176046}.no{color:#a9561f}
+.tip{padding:16px 0;color:var(--muted);font-size:14px}
+.guide{padding:22px 25px;margin-bottom:15px}.guide p{padding:6px 0}
+code{background:#ecf2f0;color:#1a5e50;padding:2px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+dialog{width:min(510px,94vw);padding:25px 28px;border:0;color:var(--ink);border-radius:18px;box-shadow:0 10px 50px #12392a40}
+dialog::backdrop{background:#112e2960}dialog p{margin:14px 0;overflow-wrap:anywhere}dialog h3{margin-top:17px}.sep{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}mark{background:#ffebb9;color:inherit}
+footer{margin:28px 0 20px;padding:14px 0;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:980px){.bar{gap:12px}nav{padding-left:0;gap:16px}.logo span{display:none}.grid{grid-template-columns:1fr 1.12fr;gap:12px}#answer{padding:16px}.notes,.walk{grid-template-columns:repeat(2,1fr)}.samples{gap:9px}.tabs{gap:14px;padding:0 15px}}
+@media(max-width:790px){.bar{flex-wrap:wrap;height:auto;gap:0;padding-top:13px}.logo{font-size:20px}.logo span{display:block;font-size:13px}.logo svg{width:32px;height:32px}.badge{font-size:11px;padding:4px 9px}nav{order:4;flex-basis:100%;justify-content:space-between;height:49px;gap:0;font-size:14px}.grid,.scores{grid-template-columns:1fr}.head{padding:15px 0 11px;flex-wrap:wrap}.head h1{font-size:21px}#stats{font-size:12px}.glass{display:none}#question{font-size:15px}.samples{padding:10px 0}.samples>span{display:none}.primary{padding:9px 14px}.primary span{display:none}.ask{padding:6px 11px 0}.result{font-size:15px}.notes,.walk{grid-template-columns:1fr}.sub,.guide,.steps,.base{padding:15px}.tabs{gap:20px;font-size:14px;height:50px}.lite{padding:5px 7px}.between,.row{flex-wrap:wrap}footer{flex-wrap:wrap}#toggle{margin:0}.meta{font-size:12px}#examples{gap:6px}.pill{padding:5px 9px;font-size:12px}.map svg{max-height:370px}.legend{gap:14px}}
+#question{font:500 17px/24px "Segoe UI","Microsoft YaHei",sans-serif;padding:10px 0;resize:none;overflow-y:auto;border-radius:0;min-height:44px;max-height:118px}
+@media(max-width:790px){#question{font-size:15px}}
+
+</style></head>
+<body>
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 42 42" width="39" height="39" fill="none"><rect width="42" height="42" rx="12" fill="#105e50"/><path d="M10 14l10 6 11-9M20 20l9 11M20 20L10 30" stroke="#ccf5cd" stroke-width="2.4"/><g fill="#beefab"><circle cx="10" cy="14" r="3"/><circle cx="31" cy="11" r="3"/><circle cx="29" cy="31" r="3"/><circle cx="10" cy="30" r="3"/></g><circle cx="20" cy="20" r="4.2" fill="white"/></svg>课脉<span>CourseGraph</span></div>
+<nav id="nav"><button data-go="qa" class="sel">问答工作台</button><button data-go="kb">知识库</button><button data-go="metrics">评测对照</button><button data-go="guide">实现指南</button></nav><span class="badge" id="status">读取笔记中</span></div></header>
+<main><div id="toperror" hidden></div>
+<section id="qa">
+<div class="head"><h1>数据结构<span class="slash">/</span>课程问答</h1><div id="stats"></div></div>
+<div class="ask">
+<form id="askForm"><span class="glass"></span><textarea rows="1" maxlength="400" aria-label="课程问题" id="question" autocomplete="off" placeholder="输入问题，例如 BFS 如何找到最短路径？"></textarea><button id="send" class="primary">提问 <span>↗</span></button></form>
+<div class="samples"><span>试一试</span><div id="examples"></div><label id="toggle"><input type="checkbox" id="useModel"> 本地模型</label></div>
+</div>
+<div id="message" role="status"></div>
+<div class="grid">
+<div class="card" id="answer"></div>
+<div class="card graphCard"><div class="tabs" id="tabs"><button data-tab="graph" class="sel">证据图谱</button><button data-tab="trace">Agent 轨迹</button><button data-tab="base">原版对照</button></div><div id="diagram"></div></div>
+</div>
+</section>
+<section id="kb" hidden></section>
+<section id="metrics" hidden></section>
+<section id="guide" hidden></section>
+<footer><span>CourseGraph　 /　 Agentic RAG + GraphRAG</span><span id="foot"></span></footer>
+</main><dialog id="note"><div id="paper"></div></dialog><script>window.COURSE_DEMO={"graph": {"notes": [{"id": "S01", "section": "第 1 章　顺序表", "text": "数组用连续内存保存元素，给出下标即可定位。若要在中间插入，通常需要向后移动一段元素。", "title": "顺序表"}, {"id": "S02", "section": "第 1 章　单链表", "text": "单链表靠后继指针连接节点。已知前驱时可直接插入新节点，按序号找第 k 个节点则需要从头遍历。", "title": "单链表"}, {"id": "S03", "section": "第 2 章　栈", "text": "栈遵循后进先出规则。撤销最近一次编辑时，先弹出最后加入的操作。", "title": "栈"}, {"id": "S04", "section": "第 2 章　队列", "text": "队列按先进先出顺序处理元素。打印任务从队尾进入，在队首依次取出。", "title": "队列"}, {"id": "S05", "section": "第 3 章　二分查找", "text": "在升序数组中查找目标时，先和中间元素比较，再排除不可能的一半。若数据未排序，排除半边可能漏掉目标。", "title": "二分查找"}, {"id": "S06", "section": "第 3 章　散列表", "text": "不同键可能映射到同一个桶，称为散列冲突。链地址法把相同桶里的键值对放在一条链表中，再逐一比较键。", "title": "散列表"}, {"id": "S07", "section": "第 4 章　广度优先搜索", "text": "在无权图中，广度优先搜索用队列逐层扩展。首次发现某点时，走过的边数最少。", "title": "广度优先搜索"}, {"id": "S08", "section": "第 4 章　深度优先搜索", "text": "深度优先搜索沿一条路探索到底，再回退到最近还有未访问邻居的节点，可以用递归或显式栈实现。", "title": "深度优先搜索"}, {"id": "S09", "section": "第 5 章　堆", "text": "最小堆中父节点的值不大于子节点，最小值位于根节点。兄弟节点之间没有固定大小关系。", "title": "堆"}, {"id": "S10", "section": "第 5 章　树的遍历", "text": "二叉树的中序遍历顺序为左子树、根节点、右子树。对无重复键的二叉搜索树做中序遍历可得到递增序列。", "title": "树的遍历"}, {"id": "S11", "section": "第 6 章　LRU 缓存", "text": "LRU 在容量用尽且需要插入新元素时，淘汰最久未被访问的条目。访问已有条目后，应将它移至最近使用的位置。", "title": "LRU 缓存"}, {"id": "S12", "section": "第 6 章　FIFO 缓存", "text": "FIFO 按进入缓存的时间淘汰最早加入的条目。读取已存在的条目不会改变它的入队顺序。", "title": "FIFO 缓存"}], "labels": {"S01": "顺序表", "S02": "单链表", "S03": "栈", "S04": "队列", "S05": "二分查找", "S06": "散列表", "S07": "广度优先搜索", "S08": "深度优先搜索", "S09": "堆", "S10": "树的遍历", "S11": "LRU 缓存", "S12": "FIFO 缓存", "@连续内存": "连续内存", "@下标定位": "下标定位", "@移动元素": "移动元素", "@后继指针": "后继指针", "@从头遍历": "从头遍历", "@后进先出": "后进先出", "@撤销操作": "撤销操作", "@先进先出": "先进先出", "@打印任务": "打印任务", "@有序数据": "有序数据", "@链地址法": "链地址法", "@链表": "链表", "@逐层扩展": "逐层扩展", "@无权图最少边数": "无权图最少边数", "@递归": "递归", "@深入后回退": "深入后回退", "@最小值": "最小值", "@大小关系不固定": "大小关系不固定", "@中序遍历": "中序遍历", "@递增序列": "递增序列", "@最久未访问": "最久未访问", "@刷新访问顺序": "刷新访问顺序", "@最早加入": "最早加入", "@保持入队顺序": "保持入队顺序"}, "edges": [{"src": "S01", "dst": "@连续内存", "label": "存储方式", "anchor": "连续内存"}, {"src": "S01", "dst": "@下标定位", "label": "支持", "anchor": "下标"}, {"src": "S01", "dst": "@移动元素", "label": "插入代价", "anchor": "移动一段元素"}, {"src": "S02", "dst": "@后继指针", "label": "连接方式", "anchor": "后继指针"}, {"src": "S02", "dst": "@从头遍历", "label": "按序号访问", "anchor": "从头遍历"}, {"src": "S03", "dst": "@后进先出", "label": "出入规则", "anchor": "后进先出"}, {"src": "S03", "dst": "@撤销操作", "label": "典型场景", "anchor": "撤销"}, {"src": "S04", "dst": "@先进先出", "label": "出入规则", "anchor": "先进先出"}, {"src": "S04", "dst": "@打印任务", "label": "典型场景", "anchor": "打印任务"}, {"src": "S05", "dst": "S01", "label": "查找范围", "anchor": "升序数组"}, {"src": "S05", "dst": "@有序数据", "label": "前提", "anchor": "未排序"}, {"src": "S06", "dst": "@链地址法", "label": "冲突处理", "anchor": "链地址法"}, {"src": "S06", "dst": "@链表", "label": "冲突时使用", "anchor": "一条链表"}, {"src": "S07", "dst": "S04", "label": "使用结构", "anchor": "队列"}, {"src": "S07", "dst": "@逐层扩展", "label": "遍历方式", "anchor": "逐层扩展"}, {"src": "S07", "dst": "@无权图最少边数", "label": "路径性质", "anchor": "边数最少"}, {"src": "S08", "dst": "S03", "label": "可用结构", "anchor": "显式栈"}, {"src": "S08", "dst": "@递归", "label": "可用方法", "anchor": "递归"}, {"src": "S08", "dst": "@深入后回退", "label": "遍历方式", "anchor": "回退"}, {"src": "S09", "dst": "@最小值", "label": "根节点", "anchor": "最小值"}, {"src": "S09", "dst": "@大小关系不固定", "label": "兄弟节点", "anchor": "没有固定大小关系"}, {"src": "S10", "dst": "@中序遍历", "label": "遍历方式", "anchor": "中序遍历"}, {"src": "S10", "dst": "@递增序列", "label": "特定条件下得到", "anchor": "递增序列"}, {"src": "S11", "dst": "@最久未访问", "label": "淘汰依据", "anchor": "最久未被访问"}, {"src": "S11", "dst": "@刷新访问顺序", "label": "命中后", "anchor": "最近使用的位置"}, {"src": "S12", "dst": "@最早加入", "label": "淘汰依据", "anchor": "最早加入"}, {"src": "S12", "dst": "@保持入队顺序", "label": "命中后", "anchor": "不会改变"}, {"src": "S12", "dst": "@先进先出", "label": "遵循", "anchor": "淘汰最早加入"}]}, "examples": [{"question": "BFS 和 DFS 依赖的结构分别按什么顺序取出元素？", "answer": "BFS 依赖的结构按先进先出顺序取出元素。 [S07][S04]\nDFS 依赖的结构按后进先出顺序取出元素。 [S08][S03]", "status": "generated", "steps": [{"name": "拆解问题", "info": "BFS 依赖的结构按什么顺序取出元素？\nDFS 依赖的结构按什么顺序取出元素？", "ids": ["S07", "S08"], "tool": "decompose"}, {"name": "读取笔记", "info": "S07 广度优先搜索；S08 深度优先搜索", "ids": ["S07", "S08"], "tool": "read"}, {"name": "沿图补查", "info": "覆盖检查发现缺少关联定义，补查 广度优先搜索 → 队列；深度优先搜索 → 栈。", "ids": ["S04", "S03"], "tool": "expand"}, {"name": "检查证据", "info": "已读 4 条不同来源。仅允许引用本轮读取的编号。", "ids": ["S07", "S08", "S04", "S03"], "tool": "check"}, {"name": "生成回答", "info": "检查引用编号，按概念与原文锚点对齐出处。仍需点击引用核对语义。", "ids": ["S07", "S08", "S04", "S03"], "tool": "generate"}], "ids": ["S07", "S08", "S04", "S03"], "sources": [{"id": "S07", "section": "第 4 章　广度优先搜索", "text": "在无权图中，广度优先搜索用队列逐层扩展。首次发现某点时，走过的边数最少。", "title": "广度优先搜索"}, {"id": "S08", "section": "第 4 章　深度优先搜索", "text": "深度优先搜索沿一条路探索到底，再回退到最近还有未访问邻居的节点，可以用递归或显式栈实现。", "title": "深度优先搜索"}, {"id": "S04", "section": "第 2 章　队列", "text": "队列按先进先出顺序处理元素。打印任务从队尾进入，在队首依次取出。", "title": "队列"}, {"id": "S03", "section": "第 2 章　栈", "text": "栈遵循后进先出规则。撤销最近一次编辑时，先弹出最后加入的操作。", "title": "栈"}], "edges": [{"src": "S07", "dst": "S04", "label": "使用结构", "anchor": "队列"}, {"src": "S07", "dst": "@逐层扩展", "label": "遍历方式", "anchor": "逐层扩展"}, {"src": "S07", "dst": "@无权图最少边数", "label": "路径性质", "anchor": "边数最少"}, {"src": "S08", "dst": "S03", "label": "可用结构", "anchor": "显式栈"}, {"src": "S08", "dst": "@递归", "label": "可用方法", "anchor": "递归"}, {"src": "S08", "dst": "@深入后回退", "label": "遍历方式", "anchor": "回退"}, {"src": "S04", "dst": "@先进先出", "label": "出入规则", "anchor": "先进先出"}, {"src": "S04", "dst": "@打印任务", "label": "典型场景", "anchor": "打印任务"}, {"src": "S03", "dst": "@后进先出", "label": "出入规则", "anchor": "后进先出"}, {"src": "S03", "dst": "@撤销操作", "label": "典型场景", "anchor": "撤销"}], "baseline": [["S04", 0.33536], ["S01", 0.17817], ["S05", 0.15168]], "model": "Qwen3-1.7B", "warnings": [], "elapsed": 14.298, "decisions": [{"tool": "graph", "choice": "作答", "action": "expand", "guard": true}], "raw_generation": "BFS 依赖的结构按先进先出顺序取出元素 [S04]  \nDFS 依赖的结构按后进先出顺序取出元素 [S03]"}, {"question": "广度优先搜索为什么适合用队列？", "answer": "广度优先搜索适合用队列因为队列具有先进先出（FIFO）的特性，确保搜索从起点开始，逐层扩展，首次发现某点时走过的边数最少。队列按先进先出顺序处理元素，打印任务从队尾进入，在队首依次取出。 [S07][S04]", "status": "generated", "steps": [{"name": "拆解问题", "info": "分别查找 广度优先搜索、队列，再对照证据。", "ids": ["S07", "S04"], "tool": "plan"}, {"name": "读取笔记", "info": "S07 广度优先搜索；S04 队列", "ids": ["S07", "S04"], "tool": "read"}, {"name": "检查证据", "info": "已读 2 条不同来源。仅允许引用本轮读取的编号。", "ids": ["S07", "S04"], "tool": "check"}, {"name": "生成回答", "info": "检查引用编号，按概念与原文锚点对齐出处。仍需点击引用核对语义。", "ids": ["S07", "S04"], "tool": "generate"}], "ids": ["S07", "S04"], "sources": [{"id": "S07", "section": "第 4 章　广度优先搜索", "text": "在无权图中，广度优先搜索用队列逐层扩展。首次发现某点时，走过的边数最少。", "title": "广度优先搜索"}, {"id": "S04", "section": "第 2 章　队列", "text": "队列按先进先出顺序处理元素。打印任务从队尾进入，在队首依次取出。", "title": "队列"}], "edges": [{"src": "S07", "dst": "S04", "label": "使用结构", "anchor": "队列"}, {"src": "S07", "dst": "@逐层扩展", "label": "遍历方式", "anchor": "逐层扩展"}, {"src": "S07", "dst": "@无权图最少边数", "label": "路径性质", "anchor": "边数最少"}, {"src": "S04", "dst": "@先进先出", "label": "出入规则", "anchor": "先进先出"}, {"src": "S04", "dst": "@打印任务", "label": "典型场景", "anchor": "打印任务"}], "baseline": [["S07", 0.59794], ["S08", 0.3396], ["S04", 0.16892]], "model": "Qwen3-1.7B", "warnings": [], "elapsed": 9.246, "decisions": [], "raw_generation": "广度优先搜索适合用队列因为队列具有先进先出（FIFO）的特性，确保搜索从起点开始，逐层扩展，首次发现某点时走过的边数最少 [S07]。队列按先进先出顺序处理元素，打印任务从队尾进入，在队首依次取出 [S04]。"}, {"question": "容量为 2，依次访问 A、B、A、C，LRU 和 FIFO 分别淘汰谁？", "answer": "LRU 按顺序淘汰 B。命中时刷新访问顺序。[S11]\nFIFO 按顺序淘汰 A。命中时不改变入队顺序。[S12]\n\n按空缓存开始，括号内从左到右为从先淘汰到后淘汰的顺序。", "status": "computed", "steps": [{"name": "拆解问题", "info": "分别查找 LRU 缓存、FIFO 缓存，再对照证据。", "ids": ["S11", "S12"], "tool": "plan"}, {"name": "读取笔记", "info": "S11 LRU 缓存；S12 FIFO 缓存", "ids": ["S11", "S12"], "tool": "read"}, {"name": "模拟访问", "info": "LRU　A → [A]   B → [A, B]   A → [B, A]   C → [A, C]\nFIFO　A → [A]   B → [A, B]   A → [A, B]   C → [B, C]", "ids": ["S11", "S12"], "tool": "simulate"}], "ids": ["S11", "S12"], "sources": [{"id": "S11", "section": "第 6 章　LRU 缓存", "text": "LRU 在容量用尽且需要插入新元素时，淘汰最久未被访问的条目。访问已有条目后，应将它移至最近使用的位置。", "title": "LRU 缓存"}, {"id": "S12", "section": "第 6 章　FIFO 缓存", "text": "FIFO 按进入缓存的时间淘汰最早加入的条目。读取已存在的条目不会改变它的入队顺序。", "title": "FIFO 缓存"}], "edges": [{"src": "S11", "dst": "@最久未访问", "label": "淘汰依据", "anchor": "最久未被访问"}, {"src": "S11", "dst": "@刷新访问顺序", "label": "命中后", "anchor": "最近使用的位置"}, {"src": "S12", "dst": "@最早加入", "label": "淘汰依据", "anchor": "最早加入"}, {"src": "S12", "dst": "@保持入队顺序", "label": "命中后", "anchor": "不会改变"}, {"src": "S12", "dst": "@先进先出", "label": "遵循", "anchor": "淘汰最早加入"}], "baseline": [["S11", 0.31297], ["S12", 0.1281], ["S04", 0.12044]], "model": "离线规则", "warnings": [], "elapsed": 0.003, "decisions": []}, {"question": "这门课的 LRU 实验必须使用哪种编程语言？", "answer": "现有笔记不足以回答这个问题。课程概念不能证明教学安排或实验要求，请补充课程通知。", "status": "refused", "steps": [{"name": "定位概念", "info": "找到相关主题，继续检查能否支持所问的具体信息。", "ids": ["S11"], "tool": "link"}, {"name": "停止检索", "info": "课程概念不能证明教学安排或实验要求，请补充课程通知。", "ids": ["S11"], "tool": "abstain"}], "ids": ["S11"], "sources": [{"id": "S11", "section": "第 6 章　LRU 缓存", "text": "LRU 在容量用尽且需要插入新元素时，淘汰最久未被访问的条目。访问已有条目后，应将它移至最近使用的位置。", "title": "LRU 缓存"}], "edges": [{"src": "S11", "dst": "@最久未访问", "label": "淘汰依据", "anchor": "最久未被访问"}, {"src": "S11", "dst": "@刷新访问顺序", "label": "命中后", "anchor": "最近使用的位置"}], "baseline": [["S11", 0.23352], ["S08", 0.07724], ["S03", 0.07396]], "model": "离线规则", "warnings": [], "elapsed": 0.001, "decisions": []}, {"question": "二分查找需要什么前提？", "answer": "二分查找需要数组是升序排列的。 [S05]", "status": "generated", "steps": [{"name": "拆解问题", "info": "先查找 二分查找 的原始定义。", "ids": ["S05"], "tool": "plan"}, {"name": "读取笔记", "info": "S05 二分查找", "ids": ["S05"], "tool": "read"}, {"name": "证据检查", "info": "已能回答所问属性，停止扩展。", "ids": ["S05"], "tool": "stop"}, {"name": "检查证据", "info": "已读 1 条不同来源。仅允许引用本轮读取的编号。", "ids": ["S05"], "tool": "check"}, {"name": "生成回答", "info": "检查引用编号，按概念与原文锚点对齐出处。仍需点击引用核对语义。", "ids": ["S05"], "tool": "generate"}], "ids": ["S05"], "sources": [{"id": "S05", "section": "第 3 章　二分查找", "text": "在升序数组中查找目标时，先和中间元素比较，再排除不可能的一半。若数据未排序，排除半边可能漏掉目标。", "title": "二分查找"}], "edges": [{"src": "S05", "dst": "S01", "label": "查找范围", "anchor": "升序数组"}, {"src": "S05", "dst": "@有序数据", "label": "前提", "anchor": "未排序"}], "baseline": [["S05", 0.29986], ["S02", 0.13404], ["S01", 0.08827]], "model": "Qwen3-1.7B", "warnings": [], "elapsed": 4.904, "decisions": [{"tool": "graph", "choice": "作答", "action": "stop", "guard": false}], "raw_generation": "二分查找需要数组是升序排列的 [S05]。"}, {"question": "打印请求怎样才能按提交先后依次执行？", "answer": "队列按先进先出顺序处理元素。打印任务从队尾进入，在队首依次取出。 [S04]", "status": "extract", "steps": [{"name": "拆解问题", "info": "先查找 队列 的原始定义。", "ids": ["S04"], "tool": "plan"}, {"name": "读取笔记", "info": "S04 队列", "ids": ["S04"], "tool": "read"}, {"name": "检查证据", "info": "已读 1 条不同来源。仅允许引用本轮读取的编号。", "ids": ["S04"], "tool": "check"}, {"name": "返回原文", "info": "不推断缺失的事实。以下为读取到的笔记原句。", "ids": ["S04"], "tool": "extract"}], "ids": ["S04"], "sources": [{"id": "S04", "section": "第 2 章　队列", "text": "队列按先进先出顺序处理元素。打印任务从队尾进入，在队首依次取出。", "title": "队列"}], "edges": [{"src": "S04", "dst": "@先进先出", "label": "出入规则", "anchor": "先进先出"}, {"src": "S04", "dst": "@打印任务", "label": "典型场景", "anchor": "打印任务"}], "baseline": [["S04", 0.34953], ["S03", 0.10634], ["S05", 0.06368]], "model": "Qwen3-1.7B", "warnings": ["模型的引用或回答限定条件未通过检查，改为展示可核对的原文。"], "elapsed": 5.815, "decisions": []}], "demos": ["BFS 和 DFS 依赖的结构分别按什么顺序取出元素？", "广度优先搜索为什么适合用队列？", "容量为 2，依次访问 A、B、A、C，LRU 和 FIFO 分别淘汰谁？", "这门课的 LRU 实验必须使用哪种编程语言？", "二分查找需要什么前提？", "打印请求怎样才能按提交先后依次执行？"], "metrics": {"summary": {"single": {"n": 8, "baseline": 8, "budget4": 8, "graph": 8, "refused": 0}, "multi": {"n": 6, "baseline": 4, "budget4": 4, "graph": 6, "refused": 0}, "unknown": {"n": 4, "baseline": 0, "budget4": 0, "graph": 0, "refused": 4}}, "cases": [{"case": "R01", "q": "为什么数组在中间加一个元素比读下标更费事？", "gold": ["S01"], "old": ["S01", "S05", "S06"], "ids": ["S01"], "baseline_hit": true, "old4": ["S01", "S05", "S06", "S12"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R02", "q": "我连续编辑了三次，想先撤销最后一次，用什么结构？", "gold": ["S03"], "old": ["S03", "S01", "S07"], "ids": ["S03"], "baseline_hit": true, "old4": ["S03", "S01", "S07", "S04"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R03", "q": "打印请求怎样才能按提交先后依次执行？", "gold": ["S04"], "old": ["S04", "S03", "S05"], "ids": ["S04"], "baseline_hit": true, "old4": ["S04", "S03", "S05", "S07"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R04", "q": "没排好序的数组可以直接拿来二分查找吗？", "gold": ["S05"], "old": ["S05", "S02", "S01"], "ids": ["S05"], "baseline_hit": true, "old4": ["S05", "S02", "S01", "S10"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R05", "q": "两个不同的键落到同一个桶里，链地址法怎么处理？", "gold": ["S06"], "old": ["S06", "S04", "S02"], "ids": ["S06"], "baseline_hit": true, "old4": ["S06", "S04", "S02", "S10"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R06", "q": "无权图里如何找到经过边数最少的路径？", "gold": ["S07"], "old": ["S07", "S05", "S08"], "ids": ["S07", "S04"], "baseline_hit": true, "old4": ["S07", "S05", "S08", "S06"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R07", "q": "最小堆的两个孩子之间必须左小右大吗？", "gold": ["S09"], "old": ["S09", "S10", "S12"], "ids": ["S09"], "baseline_hit": true, "old4": ["S09", "S10", "S12", "S03"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R08", "q": "空的 LRU 缓存只能装两项，依次访问 A、B、A、C，谁被淘汰？", "gold": ["S11"], "old": ["S11", "S12", "S04"], "ids": ["S11"], "baseline_hit": true, "old4": ["S11", "S12", "S04", "S08"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "R09", "q": "红黑树的插入修复分几种情形？", "gold": [], "old": ["S10", "S11", "S01"], "ids": [], "baseline_hit": null, "old4": ["S10", "S11", "S01", "S02"], "hit4": null, "graph_hit": null, "refused": true}, {"case": "R10", "q": "老师规定的期末考试时间是哪天？", "gold": [], "old": ["S12", "S03", "S09"], "ids": [], "baseline_hit": null, "old4": ["S12", "S03", "S09", "S01"], "hit4": null, "graph_hit": null, "refused": true}, {"case": "R11", "q": "这门课的 LRU 实验必须使用哪种编程语言？", "gold": [], "old": ["S11", "S08", "S03"], "ids": ["S11"], "baseline_hit": null, "old4": ["S11", "S08", "S03", "S07"], "hit4": null, "graph_hit": null, "refused": true}, {"case": "R12", "q": "助教指定的图算法作业提交网址是什么？", "gold": [], "old": ["S06", "S03", "S07"], "ids": [], "baseline_hit": null, "old4": ["S06", "S03", "S07", "S02"], "hit4": null, "graph_hit": null, "refused": true}, {"case": "M01", "q": "BFS 和 DFS 依赖的结构分别按什么顺序取出元素？", "gold": ["S07", "S04", "S08", "S03"], "old": ["S04", "S01", "S05"], "ids": ["S07", "S08", "S04", "S03"], "baseline_hit": false, "old4": ["S04", "S01", "S05", "S12"], "hit4": false, "graph_hit": true, "refused": false}, {"case": "M02", "q": "广度优先搜索所用的容器在打印任务里怎样工作？", "gold": ["S07", "S04"], "old": ["S07", "S08", "S04"], "ids": ["S07", "S04"], "baseline_hit": true, "old4": ["S07", "S08", "S04", "S11"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "M03", "q": "用显式栈做深度优先搜索和撤销编辑有什么共同点？", "gold": ["S08", "S03"], "old": ["S08", "S07", "S03"], "ids": ["S08", "S03"], "baseline_hit": true, "old4": ["S08", "S07", "S03", "S10"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "M04", "q": "二分查找为什么适合能按下标访问的有序数组？", "gold": ["S05", "S01"], "old": ["S05", "S11", "S01"], "ids": ["S05", "S01"], "baseline_hit": true, "old4": ["S05", "S11", "S01", "S10"], "hit4": true, "graph_hit": true, "refused": false}, {"case": "M05", "q": "BFS 用的结构有什么特点？", "gold": ["S07", "S04"], "old": ["S11", "S09", "S08"], "ids": ["S07", "S04"], "baseline_hit": false, "old4": ["S11", "S09", "S08", "S07"], "hit4": false, "graph_hit": true, "refused": false}, {"case": "M06", "q": "DFS 可以用哪种显式结构实现？它的出入规则是什么？", "gold": ["S08", "S03"], "old": ["S08", "S03", "S12"], "ids": ["S08", "S03"], "baseline_hit": true, "old4": ["S08", "S03", "S12", "S11"], "hit4": true, "graph_hit": true, "refused": false}]}, "local": true, "live": false};</script><script>'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+let D,G,R,tab='graph',step=0,busy=false;
+const names=['BFS 与 DFS','无权图最短路','缓存推演','资料不足','二分查找','打印顺序'];
+const types={generated:'模型回答',extract:'原文摘录',computed:'模拟结果',refused:'证据不足'};
+const cite=id=>'<button class="cite" data-note="'+esc(id)+'">'+esc(id)+'</button>';
+function row(id,score=''){
+ const d=G.notes.find(n=>n.id===id);
+ if(!d)return '';
+ return '<button class="noteRow" data-note="'+id+'"><span class="tag">'+id+'</span><span><b>'+esc(d.section)+'</b> '+esc(score)+'<small>'+esc(d.text)+'</small></span><span class="more">↗</span></button>'
+}
+function note(id){
+ const d=G.notes.find(n=>n.id===id);if(!d)return;
+ const related=G.edges.filter(e=>e.src===id||e.dst===id);
+ $('#paper').innerHTML='<div class="row"><span class="tag">'+id+'</span><button data-close class="lite">关闭 ×</button></div><h2>'+esc(d.section)+'</h2><p>'+esc(d.text)+'</p><h3>图谱中的关系</h3>'+related.map(e=>'<div class="sep">'+esc(G.labels[e.src])+' <span class="muted">'+esc(e.label)+'</span> → '+esc(G.labels[e.dst])+' '+cite(e.src)+'<br><small>原文锚点　'+esc(e.anchor)+'</small></div>').join('')+'<p class="muted">来源　'+(id.startsWith('S')&&+id.slice(1)<=12?'data/notes.csv':'data/extra.md')+'</p>';
+ if(!$('#note').open)$('#note').showModal()
+}
+function page(name){
+ document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==name);
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('sel',x.dataset.go===name))
+}
+function height(){ const q=$('#question');if(q.offsetWidth){q.style.height='auto';q.style.height=q.scrollHeight+'px'} }
+function setRecord(r,isReplay){
+ R=r;step=r.steps.length-1;tab='graph';
+ $('#question').value=r.question;height();
+ document.querySelectorAll('#examples button').forEach((x,i)=>x.classList.toggle('on',r.question===D.demos[i]));
+ const message=$('#message');
+ message.className='';message.textContent=(isReplay?'实测回放　':'本次运行　')+r.model+'　/　'+r.elapsed.toFixed(2)+' 秒'+(isReplay?(D.live?'　·　点击「提问」可在本机重跑':'　·　双击项目中的 start.cmd 可自由提问'):'') ;
+ const body=esc(r.answer).replace(/\[([A-Z]\d{2,5})\]/g,(_,id)=>cite(id)).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\b(BFS|DFS|FIFO|LRU)\b/g,'<strong>$1</strong>');
+ $('#answer').innerHTML='<div class="between"><h2>'+types[r.status]+'</h2><span class="meta">共 '+r.steps.length+' 步</span></div><div class="result">'+body+'</div>'+
+ r.warnings.map(t=>'<div class="warn">'+esc(t)+'</div>').join('')+
+ '<div class="section"><h3>'+(r.status==='refused'?'查过但不充分的材料':'检索到的原文')+'</h3><span class="count">'+r.ids.length+' 条</span></div>'+
+ (r.ids.map(id=>row(id)).join('')||'<p class="muted">没有匹配到资料。可在知识库查看已收录的章节。</p>');
+ draw()
+}
+function graph(){
+ const steps=R.steps,stage=steps[step],ids=[...new Set(steps.slice(0,step+1).flatMap(s=>s.ids))].filter(k=>R.ids.includes(k));
+ const roots=ids.filter(k=>!R.edges.some(e=>e.dst===k&&ids.includes(e.src)));
+ const lanes=roots.length?roots:ids.slice(0,2);
+ const first=step===0;
+ const W=592,H=Math.max(218,lanes.length*112+48);
+ const colors=[['#105e50','#105e50','#fff'],['#e2f4e9','#95c9ae','#195342'],['#fff3df','#f1c58b','#855322']];
+ const node=(x,y,key,style,src)=>{
+   const [fill,stroke,color]=colors[style],name=G.labels[key]||key,txt=key.startsWith('@')?'原文事实':key;
+   return '<g class="node" tabindex="0" role="button" data-note="'+esc(src||key)+'" aria-label="查看'+esc(name)+'出处"><rect x="'+(x-69)+'" y="'+(y-32)+'" width="138" height="64" rx="11" fill="'+fill+'" stroke="'+stroke+'"/><text x="'+x+'" y="'+(y-6)+'" font-size="11" fill="'+color+'" opacity=".85">'+txt+'</text><text x="'+x+'" y="'+(y+16)+'" font-weight="600" font-size="'+(name.length>8?11:15)+'" fill="'+color+'">'+esc(name)+'</text></g>'
+ };
+ const link=(x,y,l)=>'<path d="M'+(x+69)+' '+y+'h69" stroke="#75a08e" stroke-width="1.5" marker-end="url(#arr)" fill="none"/><text x="'+(x+105)+'" y="'+(y-10)+'" font-size="12" fill="#486b5f">'+esc(l)+'</text>';
+ function lane(k,i){
+   const y=H*(i+.5)/lanes.length;
+   const outgoing=R.edges.filter(e=>e.src===k);
+   const bridge=outgoing.find(e=>ids.includes(e.dst));
+   const via=bridge||outgoing.find(e=>e.dst.startsWith('@')&&R.question.includes(e.anchor))||outgoing.find(e=>e.dst.startsWith('@'))||outgoing[0];
+   if(!via||first||R.status==='refused')return node(W/2,y,k,0);
+   const ext=bridge&&R.edges.filter(e=>e.src===via.dst);
+   const fact=ext&&(ext.find(e=>e.label==='出入规则')||ext[0]);
+   if(fact)return node(85,y,k,0)+link(85,y,via.label)+node(296,y,via.dst,1)+link(296,y,fact.label)+node(507,y,fact.dst,2,fact.src);
+   return node(190,y,k,0)+link(190,y,via.label)+node(401,y,via.dst,via.dst.startsWith('@')?2:1,k)
+ }
+ const detail=R.status==='refused'?'缺少支持结论的证据':first?'起始实体':'点击节点，核对笔记原文';
+ const svg='<svg viewBox="0 0 '+W+' '+H+'" text-anchor="middle" role="img" aria-label="本题检索路径"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#75a08e"/></marker></defs>'+ (lanes.map(lane).join('')||'<text x="296" y="110" fill="#71837d">没有可展示的证据路径</text>') +'</svg>';
+ return '<div class="map"><div class="caption" style="padding:13px 16px 0">'+detail+'</div>'+svg+'<div class="legend"><span>起始笔记</span><span>关联笔记</span><span>原文事实</span></div></div><div class="sub"><div class="between"><b>第 '+(step+1)+' / '+steps.length+' 步　'+esc(stage.name)+'</b><div class="btns"><button class="lite" data-step="'+(step?step-1:0)+'" '+(!step?'disabled':'')+'>上一步</button><button class="lite on" data-step="'+((step+1)%steps.length)+'">'+(step===steps.length-1?'从头演示 ↺':'下一步 →')+'</button></div></div><div class="stepper">'+steps.map((s,i)=>'<button data-step="'+i+'" aria-label="'+esc(s.name)+'" class="'+(i<=step?'done':'')+'"></button>').join('')+'</div><div class="detail">'+esc(stage.info)+'</div></div>'
+}
+function draw(){
+ document.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('sel',el.dataset.tab===tab));
+ const box=$('#diagram');
+ if(tab==='graph')box.innerHTML=graph();
+ if(tab==='trace')box.innerHTML='<div class="steps">'+R.steps.map((s,i)=>'<article class="st"><button class="num" data-step="'+i+'">'+(i+1)+'</button><div><b>'+esc(s.name)+'</b>　<code>'+esc(s.tool)+'</code><div class="detail">'+esc(s.info)+'</div>'+s.ids.map(cite).join('')+'</div></article>').join('')+(R.decisions.length?'<div class="section"><h3>模型的工具选择</h3></div>'+R.decisions.map(t=>'<div class="detail">模型选择「'+esc(t.choice)+'」'+(t.guard?'，覆盖检查补充了遗漏的关联定义。':'，已按选择执行。')+'</div>').join(''):'')+'</div>';
+ if(tab==='base'){
+  const missed=R.ids.filter(k=>!R.baseline.some(v=>v[0]===k));
+  box.innerHTML='<div class="base"><h3>旧版 TF-IDF 取前 3 条</h3><p class="muted">按余弦相似度排序。分数表示词面相似程度。</p>'+ (R.baseline.map(([k,v])=>row(k,'　'+v.toFixed(3))).join('')||'没有词面匹配')+'<div class="section"><h3>本次图检索</h3></div><p>'+R.ids.map(cite).join('')+'</p><div class="result">'+(R.status==='refused'?'虽可能检索到相关术语，但本次没有足够资料支持回答。':missed.length?'图检索额外找到了 '+missed.map(k=>esc(G.labels[k])).join('、')+'。':'旧版前 3 条已包含本次读取的资料。')+'</div><p class="tip">本页展示两个检索结果的差异。查看同一证据上限下的表现，请前往评测对照。</p><button class="lite" data-page="metrics">查看评测 →</button></div>'
+ }
+}
+function morePages(){
+ $('#kb').innerHTML='<div class="head"><h1>知识库</h1><span class="muted">'+G.notes.length+' 条原始笔记　/　'+G.edges.length+' 条有来源的关系</span></div><p>选择任意笔记，查看原文、入边、出边和关系在原文中的依据。</p><div class="notes">'+G.notes.map(n=>'<button class="card" data-note="'+n.id+'"><span class="muted">'+n.id+'　'+esc(n.section.split('　')[0])+'</span><h2>'+esc(n.title)+'</h2><p>'+esc(n.text)+'</p><span class="caption">'+G.edges.filter(e=>e.src===n.id||e.dst===n.id).length+' 条关系　↗</span></button>').join('')+'</div><div class="guide card"><h3>添加自己的笔记</h3><p>打开 <code>data/extra.md</code>，按示例新增章节，用 <code>[[队列]]</code> 关联已知概念。保存后刷新本地工作台即可。录制回放为固定快照。</p></div>';
+ const m=D.metrics.summary;
+ function score(title,a,b){return '<div class="card"><h3>'+title+'</h3><p class="values" style="font-size:24px;color:#105e50">'+a+'</p><p>'+b+'</p></div>'}
+ $('#metrics').innerHTML='<div class="head"><h1>评测对照</h1><span class="muted">检索层　/　不开启语言模型</span></div><div class="scores">'+
+ score('原始单来源题',m.single.graph+' / '+m.single.n,'图检索前 4 条命中目标笔记。原版 Top-3 命中 '+m.single.baseline+' 题。')+
+ score('跨章节题',m.multi.budget4+' → '+m.multi.graph+' / '+m.multi.n,'相同的 4 条笔记上限，分别统计 TF-IDF 与图检索找齐所有指定来源的题数。')+
+ score('资料不足题',m.unknown.refused+' / '+m.unknown.n,'检索与规则层停止回答的题数。旧版只返回候选，不提供拒答功能。')+'</div><p class="tip">自编小样本，用于回归检查。检索命中只衡量是否找到指定文档，不衡量生成内容的正确性。原始 12 题另加 6 道多跳题，人工整理了别名与关系。</p><div class="card scoretable"><table><thead><tr><th>编号</th><th>问题</th><th>所需来源</th><th>TF-IDF 前 4</th><th>图检索前 4</th></tr></thead><tbody>'+
+ D.metrics.cases.map(v=>'<tr><td>'+v.case+'</td><td style="white-space:normal;min-width:220px">'+esc(v.q)+'</td><td>'+v.gold.join(' ')+'</td><td class="'+(v.gold.length&&!v.hit4?'no':'ok')+'">'+v.old4.join(' ')+'</td><td class="'+(v.gold.length&&!v.graph_hit?'no':'ok')+'">'+(v.refused?'拒答':v.ids.slice(0,4).join(' '))+'</td></tr>').join('')+'</tbody></table></div>';
+ const guide=[
+ ['01　建立知识图谱','从 12 条笔记建立实体，人工补充别名和带证据的关系。例如 S07 指向队列，队列的笔记 S04 指向先进先出。','graph.py'],
+ ['02　选择检索任务','按最长别名匹配实体。比较题可让本机模型提出子问题，程序核对主题，再创建检索分支。','agent.py · run'],
+ ['03　沿关系补查','查看当前证据与可用关系。模型可以选择继续或停止。若所问的结构定义还没读取，覆盖检查会强制补查。','Graph.follow'],
+ ['04　执行确定性工具','如需模拟淘汰，按给定序列运行缓存程序。课程通知、未覆盖概念等问题会在证据不足时停止。','agent.py · simulate'],
+ ['05　生成与核对','Qwen 根据已读原文组织答案，程序核对编号，再按概念与事实锚点对齐引用。没有模型或编号不合规时改为原文摘录。语义仍需人工核对。','local_model.py'],
+ ['06　和原版比较','原版按字词相似度取前 3 条。新方案用别名、关系和工具补齐证据。评测页用相同 4 条上限做跨章节对照。','evaluate.py']];
+ $('#guide').innerHTML='<div class="head"><h1>自己走一遍</h1></div><div class="card guide"><h2>从一个问题开始</h2><p>先看第 1 个示例，点击「从头演示」，每走一步就对照右侧的证据图谱。再切换到「原版对照」，检查只按词面排序时漏掉了哪些章节。</p><button class="lite on" data-replay="0">开始演示 →</button></div><div class="walk">'+guide.map(a=>'<div class="card"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><code>'+a[2]+'</code></div>').join('')+'</div><div class="card guide"><h3>再做一次实验</h3><p>在实时工作台把缓存访问顺序改成 A、B、B、C。比较 LRU 和 FIFO 淘汰的元素，验证为什么刚才两者不同、现在却相同。</p><p>这是使用局部图遍历的教学实现。内置关系经人工整理，没有使用微软 GraphRAG 的全局社区摘要。默认不会将笔记发到云端。</p></div>';
+}
+async function request(url,args){
+ const res=await fetch(url,args);
+ const data=await res.json();if(!res.ok)throw Error(data.error||'请求失败');return data
+}
+function replay(i){
+ if(busy)return;
+ page('qa');if(D.examples[i])setRecord(D.examples[i],true);else $('#question').value=D.demos[i];
+}
+async function ask(e){
+ e.preventDefault();
+ if(!D.live){step=0;tab='graph';draw();$('#diagram').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const q=$('#question').value.trim();if(!q||busy)return;
+ busy=true;
+ const bb=$('#send'),msg=$('#message');bb.disabled=true;$('#question').disabled=true;
+ msg.className='busy';msg.textContent='正在检索和核对来源，首次加载本地模型需要一些时间…';
+ const old=bb.innerHTML;bb.textContent='处理中';
+ const pane=$('.grid');pane.style.opacity=.42;
+ try{
+  const r=await request('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,use_llm:$('#useModel').checked})});
+  setRecord(r,false)
+ }catch(error){msg.className='warn';msg.textContent='请求失败。'+(error.message==='Failed to fetch'?'请先运行 start.cmd。':error.message)+'　下方保留上一次结果。'}
+ finally{pane.style.opacity=1;bb.disabled=false;$('#question').disabled=false;bb.innerHTML=old;busy=false}
+}
+async function boot(){
+ D=window.COURSE_DEMO||await request('/api/info');G=D.graph;
+ $('#status').textContent=D.live?(D.local?'Qwen3 本地可用':'本地摘录模式'):'本地实测回放';
+ $('#foot').textContent=D.live?'仅在本机处理':'离线演示　/　6 个实测样例';
+ $('#stats').textContent=G.notes.length+' 条笔记　 /　 '+G.edges.length+' 条关系';
+ $('#useModel').checked=D.local;$('#toggle').hidden=!D.live||!D.local;
+ $('#examples').innerHTML=D.demos.map((q,i)=>'<button class="pill" title="'+esc(q)+'" data-replay="'+i+'">'+esc(names[i]||q)+'</button>').join('');
+ if(!D.live){$('#question').readOnly=true;$('#send').textContent='逐步演示';}
+ $('#askForm').addEventListener('submit',ask);
+ $('#question').addEventListener('input',height);window.addEventListener('resize',height);
+ $('#question').addEventListener('keydown',e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#askForm').requestSubmit()}});
+ morePages();
+ if(D.examples.length)replay(0);
+ else{$('#question').value=D.demos[0];$('#answer').textContent='点提问开始检索。'}
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[data-note]');if(!el)return;
+  const a=el.dataset;
+  if(a.note)note(a.note);
+  if('close' in a)$('#note').close();
+  if(a.go||a.page)page(a.go||a.page);
+  if(a.tab&&R){tab=a.tab;draw()}
+  if('step' in a){tab='graph';step=Number(a.step);draw()}
+  if('replay' in a){replay(Number(a.replay));if(el.closest('#guide')){step=0;draw()}}
+ });
+ document.addEventListener('keydown',e=>{const n=e.target.closest('g[data-note]');if(n&&e.key==='Enter')note(n.dataset.note)});
+ $('#note').addEventListener('click',e=>{if(e.target===$('#note'))$('#note').close()})
+}
+boot().catch(e=>{$('#toperror').hidden=false;$('#toperror').textContent='无法载入工作台。请运行 start.cmd，或打开单独的实测回放文件。 '+e.message});
+</script></body></html>
